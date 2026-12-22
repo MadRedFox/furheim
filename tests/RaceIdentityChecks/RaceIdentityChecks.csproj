@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\ValheimFurryProject\Identity\FurheimIds.cs" Link="FurheimIds.cs" />
+    <Compile Include="..\..\ValheimFurryProject\Identity\BodyProportions.cs" Link="BodyProportions.cs" />
+    <Compile Include="..\..\ValheimFurryProject\LegacySettings.cs" Link="LegacySettings.cs" />
+    <Compile Include="..\..\ValheimFurryProject\Identity\RaceIdentity.cs" Link="RaceIdentity.cs" />
+    <Compile Include="..\..\ValheimFurryProject\Identity\CharacterRace.cs" Link="CharacterRace.cs" />
+    <Compile Include="..\..\ValheimFurryProject\Identity\RaceSaveData.cs" Link="RaceSaveData.cs" />
+    <Compile Include="..\..\ValheimFurryProject\SpeciesEquip.cs" Link="SpeciesEquip.cs" />
+    <Compile Include="..\..\ValheimFurryProject\DevAppearance.cs" Link="DevAppearance.cs" />
+    <Compile Include="..\..\ValheimFurryProject\DevNoon.cs" Link="DevNoon.cs" />
+    <Compile Include="..\..\ValheimFurryProject\SpeciesController.cs" Link="SpeciesController.cs" />
+    <Compile Include="..\..\ValheimFurryProject\SpeciesManager.cs" Link="SpeciesManager.cs" />
+    <Compile Include="..\..\ValheimFurryProject\SpeciesConfig.cs" Link="SpeciesConfig.cs" />
+    <Compile Include="..\..\ValheimFurryProject\SpeciesMenu.Session.cs" Link="SpeciesMenu.Session.cs" />
+    <Compile Include="..\..\ValheimFurryProject\SpeciesMenuCommand.cs" Link="SpeciesMenuCommand.cs" />
+    <Compile Include="..\..\ValheimFurryProject\SpeciesSelection.cs" Link="SpeciesSelection.cs" />
+    <Compile Include="..\..\ValheimFurryProject\AzuPreviewCompat.cs" Link="AzuPreviewCompat.cs" />
+    <Compile Include="..\..\ValheimFurryProject\HairPositionData.cs" Link="HairPositionData.cs" />
+    <Compile Include="..\..\ValheimFurryProject\OffsetSync.cs" Link="OffsetSync.cs" />
+    <Compile Include="..\..\ValheimFurryProject\EquipmentVisibility.cs" Link="EquipmentVisibility.cs" />
+  </ItemGroup>
+</Project>

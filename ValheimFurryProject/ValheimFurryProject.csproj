@@ -1,0 +1,116 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net4.8</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <LangVersion>preview</LangVersion>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Furheim</AssemblyName>
+    <RootNamespace>ValheimFurryProject</RootNamespace>
+    <Version>1.1.5</Version>
+    <Authors>ArcticFox</Authors>
+    <Optimize Condition="'$(Configuration)' == 'Thunderstore'">true</Optimize>
+    <DefineConstants>$(DefineConstants);UNITY_5_3_OR_NEWER;UNITY_5_4_OR_NEWER</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GamePath Condition="'$(GamePath)' == ''">$(MSBuildProgramFiles32)\Steam\steamapps\common\Valheim</GamePath>
+    <GameManagedPath Condition="'$(GameManagedPath)' == ''">$(GamePath)\valheim_Data\Managed</GameManagedPath>
+    <BepInExPath Condition="'$(BepInExPath)' == ''">$(GamePath)\BepInEx</BepInExPath>
+    <BepInExCore Condition="'$(BepInExCore)' == ''">$(BepInExPath)\core</BepInExCore>
+    <JotunnPath Condition="'$(JotunnPath)' == ''">$(BepInExPath)\plugins\ValheimModding-Jotunn\Jotunn.dll</JotunnPath>
+    <BundlePath Condition="'$(BundlePath)' == ''">$(MSBuildProjectDirectory)\..\Assets</BundlePath>
+    <SpeciesBundlePath Condition="'$(SpeciesBundlePath)' == ''">$(BundlePath)\species.bundle</SpeciesBundlePath>
+    <FoxArmorBundlePath Condition="'$(FoxArmorBundlePath)' == ''">$(BundlePath)\armor.bundle</FoxArmorBundlePath>
+    <HaircutsBundlePath Condition="'$(HaircutsBundlePath)' == ''">$(BundlePath)\haircuts.bundle</HaircutsBundlePath>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(DynamicBoneSourcePath)' != ''">
+    <Compile Include="$(DynamicBoneSourcePath)\DynamicBone.cs" Link="Vendor\DynamicBone.cs" />
+    <Compile Include="$(DynamicBoneSourcePath)\DynamicBoneColliderBase.cs" Link="Vendor\DynamicBoneColliderBase.cs" />
+    <Compile Include="$(DynamicBoneSourcePath)\DynamicBoneCollider.cs" Link="Vendor\DynamicBoneCollider.cs" />
+    <Compile Include="$(DynamicBoneSourcePath)\DynamicBonePlaneCollider.cs" Link="Vendor\DynamicBonePlaneCollider.cs" />
+  </ItemGroup>
+  <Target Name="CheckLocalInputs" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(SpeciesBundlePath)') Or !Exists('$(FoxArmorBundlePath)') Or !Exists('$(HaircutsBundlePath)')"
+           Text="A playable build requires private Furheim bundles. Set BundlePath or run the standalone checks in .github/README.md." />
+    <Error Condition="'$(DynamicBoneSourcePath)' == '' Or !Exists('$(DynamicBoneSourcePath)\DynamicBone.cs') Or !Exists('$(DynamicBoneSourcePath)\DynamicBoneColliderBase.cs') Or !Exists('$(DynamicBoneSourcePath)\DynamicBoneCollider.cs') Or !Exists('$(DynamicBoneSourcePath)\DynamicBonePlaneCollider.cs')"
+           Text="Set DynamicBoneSourcePath to your licensed Dynamic Bone Scripts folder." />
+    <Error Condition="!Exists('$(GameManagedPath)\assembly_valheim.dll') Or !Exists('$(GameManagedPath)\UnityEngine.dll')"
+           Text="Set GameManagedPath to Valheim's valheim_Data\Managed folder." />
+    <Error Condition="!Exists('$(BepInExCore)\BepInEx.dll') Or !Exists('$(BepInExCore)\0Harmony.dll') Or !Exists('$(JotunnPath)')"
+           Text="Check BepInExPath and JotunnPath. See .github/README.md for the expected layout." />
+  </Target>
+
+  <ItemDefinitionGroup>
+    <Reference>
+      <Private>false</Private>
+    </Reference>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <Reference Include="BepInEx">
+      <HintPath>$(BepInExCore)\BepInEx.dll</HintPath>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(BepInExCore)\0Harmony.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(GameManagedPath)\UnityEngine.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(GameManagedPath)\UnityEngine.CoreModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.AssetBundleModule">
+      <HintPath>$(GameManagedPath)\UnityEngine.AssetBundleModule.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(GameManagedPath)\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+
+    <Reference Include="UnityEngine.AnimationModule">
+      <HintPath>$(GameManagedPath)\UnityEngine.AnimationModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(GameManagedPath)\UnityEngine.UI.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>$(GameManagedPath)\UnityEngine.TextRenderingModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(GameManagedPath)\UnityEngine.InputLegacyModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.PhysicsModule">
+      <HintPath>$(GameManagedPath)\UnityEngine.PhysicsModule.dll</HintPath>
+    </Reference>
+
+    <Reference Include="assembly_valheim">
+      <HintPath>$(GameManagedPath)\assembly_valheim.dll</HintPath>
+    </Reference>
+    <Reference Include="assembly_guiutils">
+      <HintPath>$(GameManagedPath)\assembly_guiutils.dll</HintPath>
+    </Reference>
+    <Reference Include="MagicaClothV2">
+      <HintPath>$(GameManagedPath)\MagicaClothV2.dll</HintPath>
+    </Reference>
+    <Reference Include="assembly_utils">
+      <HintPath>$(GameManagedPath)\assembly_utils.dll</HintPath>
+    </Reference>
+    <Reference Include="Jotunn">
+      <HintPath>$(JotunnPath)</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Publicize Include="assembly_valheim" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Krafs.Publicizer" Version="2.2.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="$(SpeciesBundlePath)" LogicalName="ArcticFox.Furheim.assets.bundles.species.bundle" />
+    <EmbeddedResource Include="$(FoxArmorBundlePath)" LogicalName="ArcticFox.Furheim.assets.bundles.armor.bundle" />
+    <EmbeddedResource Include="$(HaircutsBundlePath)" LogicalName="ArcticFox.Furheim.assets.bundles.haircuts.bundle" />
+    <None Update="Translations\*.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
